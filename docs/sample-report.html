@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Server baseline</title><style>
+body{font:15px/1.5 'Segoe UI',sans-serif;color:#1d2733;max-width:960px;margin:40px auto;padding:0 24px}
+h1{margin:0;font-size:26px}p{color:#526070;margin:4px 0 24px}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #dde3ea}small{color:#526070}
+b{white-space:nowrap}.Pass{color:#17693a}.Fail{color:#b3261e}.Unknown{color:#8a5300}.NotApplicable{color:#526070}
+</style></head><body><h1>Server baseline</h1>
+<p>SERVER01 &middot; 2026-12-26 23:06 &middot; 6 of 10 checks passed</p>
+<table><tr><th>Status</th><th>Check</th><th>What it looks at</th><th>Found</th></tr>
+<tr><td><b class="Pass">Pass</b></td><td>FW-01</td><td><strong>Firewall on in every profile</strong><br><small>A profile without a firewall exposes every service that is listening.</small></td><td>On</td></tr>
+<tr><td><b class="Pass">Pass</b></td><td>RDP-01</td><td><strong>Remote Desktop asks for credentials first (NLA)</strong><br><small>Without NLA, anyone who reaches the port gets a session screen before signing in.</small></td><td>Required</td></tr>
+<tr><td><b class="Fail">Fail</b></td><td>ACC-01</td><td><strong>Accounts lock after failed sign-ins</strong><br><small>It slows down password guessing, which a public server receives constantly.</small></td><td>Accounts are never locked</td></tr>
+<tr><td><b class="Fail">Fail</b></td><td>ACC-02</td><td><strong>Passwords have 14 characters or more</strong><br><small>Length is what makes a password expensive to guess.</small></td><td>Minimum: 8</td></tr>
+<tr><td><b class="Pass">Pass</b></td><td>ACC-03</td><td><strong>Guest account disabled</strong><br><small>It allows access without a personal account.</small></td><td>Disabled</td></tr>
+<tr><td><b class="Pass">Pass</b></td><td>SMB-01</td><td><strong>SMBv1 server disabled</strong><br><small>Obsolete protocol, used by WannaCry to spread.</small></td><td>Disabled</td></tr>
+<tr><td><b class="Fail">Fail</b></td><td>SSH-01</td><td><strong>SSH accepts keys only</strong><br><small>A key cannot be guessed like a password.</small></td><td>Passwords accepted</td></tr>
+<tr><td><b class="Fail">Fail</b></td><td>LOG-01</td><td><strong>PowerShell script logging on</strong><br><small>It leaves a record of what was run, which is needed to investigate an incident.</small></td><td>Off</td></tr>
+<tr><td><b class="Pass">Pass</b></td><td>AV-01</td><td><strong>Defender real-time protection on</strong><br><small>Report only: another antivirus may be in use.</small></td><td>On</td></tr>
+<tr><td><b class="Pass">Pass</b></td><td>UPD-01</td><td><strong>An update installed in the last 45 days</strong><br><small>Report only: installing updates needs a maintenance window.</small></td><td>Last: 2026-12-09</td></tr>
+</table></body></html>

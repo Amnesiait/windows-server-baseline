@@ -1,0 +1,15 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        shell: powershell
+        run: ./tests/Run-Tests.ps1
+      - name: Read-only run on the test machine
+        shell: powershell
+        run: ./Invoke-ServerBaseline.ps1 | Format-Table -AutoSize -Wrap

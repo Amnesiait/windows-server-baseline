@@ -1,0 +1,4 @@
+# Real reports contain the name of your server
+*.html
+!docs/sample-report.html
+*.bak
